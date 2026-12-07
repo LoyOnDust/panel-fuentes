@@ -1,0 +1,309 @@
+{
+  "id": "weebcentral",
+  "name": "WeebCentral",
+  "lang": "en",
+  "version": 1,
+  "base": "https://weebcentral.com",
+  "hosts": [],
+  "delay_ms": 2000,
+  "headers": {
+    "Referer": "https://weebcentral.com/"
+  },
+  "series_path": "/series/",
+  "anilist_links": true,
+  "nsfw": false,
+  "browse": {
+    "url": "{base}/search/data?text={query}&sort={sort}&order={order}&official=Any&anime=Any&adult=Any{filters}&display_mode=Full+Display&limit=32&offset={offset}",
+    "page_size": 32,
+    "item": "article > section > a",
+    "title": "last:div:not([class]):last-child",
+    "link": "@href",
+    "cover": "source@srcset | img@src",
+    "cover_replace": [
+      [
+        "/small/",
+        "/normal/"
+      ]
+    ],
+    "query_strip": "!#:(),-",
+    "order_values": [
+      "Ascending",
+      "Descending"
+    ]
+  },
+  "chapters": {
+    "url": "{base}/series/{series_id}/full-chapter-list",
+    "id_after": "/series/",
+    "item": "div[x-data] > a",
+    "name": "span.flex > span",
+    "link": "@href",
+    "date": "time[datetime]@datetime",
+    "newest_first": true
+  },
+  "pages": {
+    "url": "{chapter}/images?is_prev=False&reading_style=long_strip",
+    "images": [
+      "section[x-data*=scroll] > img",
+      "section[x-data*=scroll] img",
+      "img[alt*=\"Page\"]",
+      "img[alt*=\"page\"]"
+    ],
+    "attrs": [
+      "src",
+      "data-src",
+      "data-lazy-src"
+    ],
+    "retry_headers": {
+      "HX-Request": "true"
+    },
+    "fallback_contains": [
+      "/manga/",
+      "/chapter"
+    ]
+  },
+  "details": {
+    "title": "h1",
+    "labeled": {
+      "item": "li",
+      "label": "strong",
+      "fields": {
+        "Description": "synopsis=p",
+        "Tag": "genres=a",
+        "Type": "kind=a",
+        "Status": "status=a",
+        "Released": "year=span"
+      }
+    }
+  },
+  "filters": {
+    "sorts": [
+      [
+        "Populares",
+        "Popularity"
+      ],
+      [
+        "Suscriptores",
+        "Subscribers"
+      ],
+      [
+        "Actualizados",
+        "Latest Updates"
+      ],
+      [
+        "Nuevos",
+        "Recently Added"
+      ],
+      [
+        "A → Z",
+        "Alphabet"
+      ]
+    ],
+    "search_sort": "Best Match",
+    "types": {
+      "param": "included_type",
+      "options": [
+        [
+          "Manga",
+          "Manga"
+        ],
+        [
+          "Manhwa",
+          "Manhwa"
+        ],
+        [
+          "Manhua",
+          "Manhua"
+        ],
+        [
+          "OEL",
+          "OEL"
+        ]
+      ]
+    },
+    "status": {
+      "param": "included_status",
+      "options": [
+        [
+          "En emisión",
+          "Ongoing"
+        ],
+        [
+          "Terminado",
+          "Complete"
+        ],
+        [
+          "En pausa",
+          "Hiatus"
+        ],
+        [
+          "Cancelado",
+          "Canceled"
+        ]
+      ]
+    },
+    "tags": {
+      "param": "included_tag",
+      "exclude_param": "excluded_tag",
+      "options": [
+        [
+          "Acción",
+          "Action"
+        ],
+        [
+          "Aventura",
+          "Adventure"
+        ],
+        [
+          "Comedia",
+          "Comedy"
+        ],
+        [
+          "Drama",
+          "Drama"
+        ],
+        [
+          "Fantasía",
+          "Fantasy"
+        ],
+        [
+          "Romance",
+          "Romance"
+        ],
+        [
+          "Misterio",
+          "Mystery"
+        ],
+        [
+          "Terror",
+          "Horror"
+        ],
+        [
+          "Psicológico",
+          "Psychological"
+        ],
+        [
+          "Sobrenatural",
+          "Supernatural"
+        ],
+        [
+          "Ciencia ficción",
+          "Sci-fi"
+        ],
+        [
+          "Isekai",
+          "Isekai"
+        ],
+        [
+          "Artes marciales",
+          "Martial Arts"
+        ],
+        [
+          "Mecha",
+          "Mecha"
+        ],
+        [
+          "Deportes",
+          "Sports"
+        ],
+        [
+          "Histórico",
+          "Historical"
+        ],
+        [
+          "Tragedia",
+          "Tragedy"
+        ],
+        [
+          "Vida cotidiana",
+          "Slice of Life"
+        ],
+        [
+          "Escolar",
+          "School Life"
+        ],
+        [
+          "Shounen",
+          "Shounen"
+        ],
+        [
+          "Shoujo",
+          "Shoujo"
+        ],
+        [
+          "Seinen",
+          "Seinen"
+        ],
+        [
+          "Josei",
+          "Josei"
+        ],
+        [
+          "Harem",
+          "Harem"
+        ],
+        [
+          "Ecchi",
+          "Ecchi"
+        ],
+        [
+          "Cambio de género",
+          "Gender Bender"
+        ],
+        [
+          "Yaoi",
+          "Yaoi"
+        ],
+        [
+          "Yuri",
+          "Yuri"
+        ],
+        [
+          "Shounen Ai",
+          "Shounen Ai"
+        ],
+        [
+          "Shoujo Ai",
+          "Shoujo Ai"
+        ],
+        [
+          "Maduro",
+          "Mature"
+        ],
+        [
+          "Adulto",
+          "Adult"
+        ],
+        [
+          "Smut",
+          "Smut"
+        ],
+        [
+          "Hentai",
+          "Hentai"
+        ],
+        [
+          "Doujinshi",
+          "Doujinshi"
+        ],
+        [
+          "Otros",
+          "Other"
+        ]
+      ]
+    },
+    "always_exclude": [
+      "Lolicon",
+      "Shotacon"
+    ]
+  },
+  "rows": [
+    {
+      "name": "RECIÉN SALIDOS",
+      "sort": "Latest Updates"
+    },
+    {
+      "name": "NUEVOS",
+      "sort": "Recently Added"
+    }
+  ]
+}

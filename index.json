@@ -1,0 +1,21 @@
+{
+  "name": "Fuentes de Panel",
+  "sources": [
+    {
+      "id": "weebcentral",
+      "name": "WeebCentral",
+      "lang": "en",
+      "version": 1,
+      "file": "weebcentral.json",
+      "nsfw": false
+    },
+    {
+      "id": "mangadex",
+      "name": "MangaDex",
+      "lang": "multi",
+      "version": 1,
+      "file": "mangadex.json",
+      "nsfw": false
+    }
+  ]
+}

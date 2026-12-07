@@ -1,0 +1,192 @@
+{
+  "id": "mangadex",
+  "name": "MangaDex",
+  "lang": "multi",
+  "version": 1,
+  "format": "json",
+  "base": "https://mangadex.org",
+  "hosts": [
+    "api.mangadex.org",
+    "uploads.mangadex.org",
+    "mangadex.network"
+  ],
+  "delay_ms": 300,
+  "headers": {
+    "User-Agent": "Panel (lector de manga de escritorio)"
+  },
+  "series_path": "/title/",
+  "anilist_links": false,
+  "nsfw": false,
+  "options": [
+    {
+      "id": "lang",
+      "name": "Idioma",
+      "default": 0,
+      "choices": [
+        {
+          "name": "Español (los dos)",
+          "vars": {
+            "feed_lang": "translatedLanguage[]=es-la&translatedLanguage[]=es",
+            "avail_lang": "availableTranslatedLanguage[]=es-la&availableTranslatedLanguage[]=es",
+            "desc_lang": "data.attributes.description.es-la | data.attributes.description.es"
+          }
+        },
+        {
+          "name": "Español latino",
+          "vars": {
+            "feed_lang": "translatedLanguage[]=es-la",
+            "avail_lang": "availableTranslatedLanguage[]=es-la",
+            "desc_lang": "data.attributes.description.es-la"
+          }
+        },
+        {
+          "name": "Español de España",
+          "vars": {
+            "feed_lang": "translatedLanguage[]=es",
+            "avail_lang": "availableTranslatedLanguage[]=es",
+            "desc_lang": "data.attributes.description.es"
+          }
+        },
+        {
+          "name": "English",
+          "vars": {
+            "feed_lang": "translatedLanguage[]=en",
+            "avail_lang": "availableTranslatedLanguage[]=en",
+            "desc_lang": "data.attributes.description.en"
+          }
+        },
+        {
+          "name": "Português (BR)",
+          "vars": {
+            "feed_lang": "translatedLanguage[]=pt-br",
+            "avail_lang": "availableTranslatedLanguage[]=pt-br",
+            "desc_lang": "data.attributes.description.pt-br"
+          }
+        }
+      ]
+    }
+  ],
+  "browse": {
+    "url": "https://api.mangadex.org/manga?limit=32&offset={offset}&includes[]=cover_art&{sort_raw}{query_part}&{avail_lang}&hasAvailableChapters=true&contentRating[]=safe&contentRating[]=suggestive{filters}",
+    "page_size": 32,
+    "item": "data",
+    "query_param": "title",
+    "title": "attributes.title.en | attributes.title.ja-ro | attributes.title.*",
+    "link": "https://mangadex.org/title/{id}",
+    "cover": "https://uploads.mangadex.org/covers/{id}/{relationships[type=cover_art].attributes.fileName}.512.jpg"
+  },
+  "chapters": {
+    "url": "https://api.mangadex.org/manga/{series_id}/feed?limit=500&offset={offset}&{feed_lang}&order[volume]=asc&order[chapter]=asc&includeExternalUrl=0&contentRating[]=safe&contentRating[]=suggestive&contentRating[]=erotica&contentRating[]=pornographic",
+    "id_after": "/title/",
+    "page_size": 500,
+    "total": "total",
+    "item": "data",
+    "name": "Cap. {attributes.chapter} · {attributes.title} | Cap. {attributes.chapter} | {attributes.title} | Único",
+    "link": "https://mangadex.org/chapter/{id}",
+    "date": "attributes.publishAt",
+    "skip_if": "attributes.externalUrl",
+    "dedupe": "attributes.chapter",
+    "sort_by_number": true,
+    "newest_first": false
+  },
+  "pages": {
+    "url": "https://api.mangadex.org/at-home/server/{chapter_id}",
+    "id_after": "/chapter/",
+    "item": "chapter.data",
+    "image": "{$.baseUrl}/data/{$.chapter.hash}/{.}"
+  },
+  "details": {
+    "url": "https://api.mangadex.org/manga/{series_id}",
+    "id_after": "/title/",
+    "title": "data.attributes.title.en | data.attributes.title.*",
+    "synopsis": "{desc_lang} | data.attributes.description.en",
+    "genres": "data.attributes.tags[*].attributes.name.en",
+    "status": "data.attributes.status",
+    "kind": "data.attributes.originalLanguage",
+    "year": "data.attributes.year",
+    "anilist": "data.attributes.links.al"
+  },
+  "filters": {
+    "sorts": [
+      [
+        "Populares",
+        "order[followedCount]=desc"
+      ],
+      [
+        "Mejor nota",
+        "order[rating]=desc"
+      ],
+      [
+        "Actualizados",
+        "order[latestUploadedChapter]=desc"
+      ],
+      [
+        "Nuevos",
+        "order[createdAt]=desc"
+      ],
+      [
+        "A → Z",
+        "order[title]=asc"
+      ]
+    ],
+    "search_sort": "order[relevance]=desc",
+    "types": {
+      "param": "originalLanguage[]",
+      "options": [
+        [
+          "Manga",
+          "ja"
+        ],
+        [
+          "Manhwa",
+          "ko"
+        ],
+        [
+          "Manhua",
+          "zh"
+        ]
+      ]
+    },
+    "status": {
+      "param": "status[]",
+      "options": [
+        [
+          "En emisión",
+          "ongoing"
+        ],
+        [
+          "Terminado",
+          "completed"
+        ],
+        [
+          "En pausa",
+          "hiatus"
+        ],
+        [
+          "Cancelado",
+          "cancelled"
+        ]
+      ]
+    },
+    "tags": {
+      "param": "includedTags[]",
+      "exclude_param": "excludedTags[]",
+      "options_from": {
+        "url": "https://api.mangadex.org/manga/tag",
+        "item": "data[attributes.group=genre]",
+        "name": "attributes.name.en",
+        "value": "id"
+      }
+    }
+  },
+  "rows": [
+    {
+      "name": "RECIÉN SALIDOS",
+      "sort": "order[latestUploadedChapter]=desc"
+    },
+    {
+      "name": "NUEVOS",
+      "sort": "order[createdAt]=desc"
+    }
+  ]
+}
