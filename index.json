@@ -16,6 +16,14 @@
       "version": 1,
       "file": "mangadex.json",
       "nsfw": false
+    },
+    {
+      "id": "mangapluscreators",
+      "name": "MANGA Plus Creators",
+      "lang": "multi",
+      "version": 1,
+      "file": "mangapluscreators.json",
+      "nsfw": false
     }
   ]
 }
