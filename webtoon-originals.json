@@ -2,10 +2,10 @@
   "id": "webtoon-originals",
   "name": "WEBTOON Originals",
   "lang": "multi",
-  "version": 1,
+  "version": 2,
   "base": "https://www.webtoons.com",
   "hosts": ["webtoon-phinf.pstatic.net", "swebtoon-phinf.pstatic.net"],
-  "delay_ms": 300,
+  "delay_ms": 800,
   "headers": {
     "Referer": "https://www.webtoons.com/"
   },

@@ -29,7 +29,7 @@
       "id": "webtoon-canvas",
       "name": "WEBTOON CANVAS",
       "lang": "multi",
-      "version": 1,
+      "version": 2,
       "file": "webtoon-canvas.json",
       "nsfw": false
     },
@@ -37,7 +37,7 @@
       "id": "webtoon-originals",
       "name": "WEBTOON Originals",
       "lang": "multi",
-      "version": 1,
+      "version": 2,
       "file": "webtoon-originals.json",
       "nsfw": false
     }
