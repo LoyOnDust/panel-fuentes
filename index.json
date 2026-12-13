@@ -24,6 +24,22 @@
       "version": 1,
       "file": "mangapluscreators.json",
       "nsfw": false
+    },
+    {
+      "id": "webtoon-canvas",
+      "name": "WEBTOON CANVAS",
+      "lang": "multi",
+      "version": 1,
+      "file": "webtoon-canvas.json",
+      "nsfw": false
+    },
+    {
+      "id": "webtoon-originals",
+      "name": "WEBTOON Originals",
+      "lang": "multi",
+      "version": 1,
+      "file": "webtoon-originals.json",
+      "nsfw": false
     }
   ]
 }

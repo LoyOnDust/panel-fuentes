@@ -1,0 +1,96 @@
+{
+  "id": "webtoon-canvas",
+  "name": "WEBTOON CANVAS",
+  "lang": "multi",
+  "version": 1,
+  "base": "https://www.webtoons.com",
+  "hosts": ["webtoon-phinf.pstatic.net", "swebtoon-phinf.pstatic.net"],
+  "delay_ms": 300,
+  "headers": {
+    "Referer": "https://www.webtoons.com/"
+  },
+  "series_path": "/canvas/",
+  "nsfw": false,
+  "options": [
+    {
+      "id": "lang",
+      "name": "Idioma",
+      "default": 0,
+      "choices": [
+        { "name": "Español", "vars": { "lang": "es" } },
+        { "name": "English", "vars": { "lang": "en" } },
+        { "name": "Français", "vars": { "lang": "fr" } },
+        { "name": "Deutsch", "vars": { "lang": "de" } }
+      ]
+    }
+  ],
+  "browse": {
+    "url": "{base}/{lang}/canvas/list?sortOrder={sort}&page={page}{filters}",
+    "search_url": "{base}/{lang}/search/canvas?keyword={query}&page={page}",
+    "page_size": 20,
+    "item": "a.challenge_item, a._card_item",
+    "title": "p.subj | strong.title",
+    "link": "@href",
+    "cover": "img@src"
+  },
+  "filters": {
+    "sorts": [
+      ["Populares", "MANA"],
+      ["Más me gusta", "LIKEIT"],
+      ["Actualizados", "UPDATE"]
+    ],
+    "tags": {
+      "param": "genreTab",
+      "default": "ALL",
+      "options": [
+        ["Romance", "ROMANCE"],
+        ["Vida cotidiana", "SLICE_OF_LIFE"],
+        ["Drama", "DRAMA"],
+        ["Fantasía", "FANTASY"],
+        ["Comedia", "COMEDY"],
+        ["Ciencia ficción", "SF"],
+        ["Terror", "HORROR"],
+        ["Acción", "ACTION"],
+        ["Suspenso", "THRILLER"],
+        ["Conmovedor", "HEARTWARMING"],
+        ["Superhéroes", "SUPER_HERO"],
+        ["Histórico", "HISTORICAL"],
+        ["Deportes", "SPORTS"],
+        ["Informativo", "TIPTOON"],
+        ["Paranormal", "SUPERNATURAL"],
+        ["Historia corta", "SHORT_STORY"],
+        ["Postapocalíptico", "POST_APOCALYPTIC"],
+        ["Zombis", "ZOMBIES"],
+        ["Escuela", "SCHOOL"],
+        ["Animales", "ANIMALS"],
+        ["Crimen y misterio", "CRIME_MYSTERY"],
+        ["Inspirador", "INSPIRATIONAL"],
+        ["Todas las edades", "ALL_AGES"],
+        ["Fantasía romántica", "ROMANTIC_FANTASY"],
+        ["LGBTQ+", "BL_GL"]
+      ]
+    }
+  },
+  "rows": [
+    { "name": "RECIÉN SALIDOS", "sort": "UPDATE" }
+  ],
+  "chapters": {
+    "url": "{series}",
+    "item": "li._episodeItem",
+    "name": "span.subj > span",
+    "link": "a@href",
+    "date": "span.date",
+    "newest_first": true,
+    "next_page": ".paginate a[aria-current=true] + a@href"
+  },
+  "pages": {
+    "url": "{chapter}",
+    "images": ["#_imageList img"],
+    "attrs": ["data-url", "src"]
+  },
+  "details": {
+    "title": "h3._challengeTitle | h1.subj",
+    "synopsis": "p.summary",
+    "genres": "div.info p.genre | p.genre"
+  }
+}
