@@ -2,7 +2,7 @@
   "id": "mangapluscreators",
   "name": "MANGA Plus Creators",
   "lang": "multi",
-  "version": 1,
+  "version": 2,
   "base": "https://mangaplus-creators.jp",
   "hosts": ["assets.mangaplus-creators.jp"],
   "delay_ms": 800,
@@ -18,13 +18,14 @@
       "default": 0,
       "choices": [
         { "name": "Español", "vars": { "lang": "es" } },
-        { "name": "English", "vars": { "lang": "en" } }
+        { "name": "English", "vars": { "lang": "en" } },
+        { "name": "Ambos", "vars": { "lang": "es" }, "each": [{ "lang": "es" }, { "lang": "en" }] }
       ]
     }
   ],
   "browse": {
     "url": "{base}/titles/{sort_raw}&l={lang}",
-    "search_url": "{base}/keywords?q={query}&s=date&lang={lang}",
+    "search_url": "{base}/keywords?q={query}&s=date&l={lang}",
     "page_size": 31,
     "item": "div.item-recent, div.item-search",
     "title": ".title-area .title",
